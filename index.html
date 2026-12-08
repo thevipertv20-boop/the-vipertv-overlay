@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THE VIPERTV – Stream Overlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    Bühne in Original-Pixeln des Bildes (942 × 1670).
+    script.js skaliert sie passend auf das Fenster (z. B. 1080 × 1920).
+    Ebenen von unten nach oben:
+      1. Originalbild (unverändert)
+      1b. statische Abdunkelung der Flammen-/Rauchbereiche (werden vom Shader bewegt neu gezeichnet)
+      2. WebGL-Lichtebene (Rauch, Rahmenenergie, Blitze, Ringe, Kronen,
+         Boden, PC-RGB, Partikel) – nur Zusatzlicht per "screen"
+      3. CSS-Fallback-Effekte (nur ohne WebGL)
+      4. Kobra-Augen und LIVE-Punkt (CSS)
+  -->
+  <main id="stage" class="stage" aria-label="THE VIPERTV Overlay">
+
+    <img id="base" class="base" src="assets/overlay.png" alt="" draggable="false">
+
+    <!-- Statische Maske: dunkelt NUR die Flammen-/Rauchbereiche ab, die der
+         Shader bewegt neu zeichnet (nur im WebGL-Modus aktiv) -->
+    <div id="erase" class="fire-erase"></div>
+
+    <canvas id="gl" class="gl"></canvas>
+
+    <div id="fx" class="fx"></div>
+
+    <!-- Kobra-Augen (oben: Kobra mit Krone, unten: Bodenemblem) -->
+    <div class="eye eye--cyan    eye--top" style="--x:435; --y:110"></div>
+    <div class="eye eye--magenta eye--top" style="--x:507; --y:110"></div>
+    <div class="eye eye--cyan    eye--bot" style="--x:438; --y:1318"></div>
+    <div class="eye eye--magenta eye--bot" style="--x:503; --y:1318"></div>
+
+    <!-- LIVE-Punkt -->
+    <div class="live" style="--x:436; --y:384">
+      <span class="live__glow"></span>
+      <span class="live__ring"></span>
+      <span class="live__core"></span>
+    </div>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

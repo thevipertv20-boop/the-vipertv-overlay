@@ -1,0 +1,9 @@
+{
+  "name": "the-vipertv-overlay",
+  "version": "1.0.0",
+  "description": "Animiertes TikTok-LIVE-Overlay für THE VIPERTV (1080 × 1920)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

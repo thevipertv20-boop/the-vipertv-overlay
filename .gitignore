@@ -1,0 +1,30 @@
+# ---------------------------------------------------------
+# THE VIPERTV – Stream Overlay · nicht veröffentlichen
+# ---------------------------------------------------------
+
+# Lokale Sicherungen und Testaufnahmen
+backup/
+test-videos/
+
+# Quellordner des Originalbildes (Kopie liegt unverändert in assets/overlay.png)
+overlay.webp/
+
+# Node.js
+node_modules/
+npm-debug.log*
+*.log
+
+# Umgebungsvariablen / Zugangsdaten
+.env
+.env.*
+*.pem
+*.key
+
+# Editor- und Systemdateien
+.vscode/
+.idea/
+.claude/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
